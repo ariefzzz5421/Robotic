@@ -53,7 +53,7 @@ export function SplashScreen() {
             <Logo size={72} />
           </motion.div>
           <motion.p
-            className="text-lg font-semibold tracking-tight text-ink"
+            className="font-display text-lg font-bold tracking-tight text-ink"
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.12, duration: 0.2 }}

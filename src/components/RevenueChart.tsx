@@ -18,7 +18,7 @@ export function RevenueChart({ values }: RevenueChartProps) {
     () => [
       {
         label: "Robotics revenue",
-        color: "#E4572E",
+        color: "var(--color-accent)",
         values,
         format: (v) => `$${v.toFixed(2)}B`,
       },

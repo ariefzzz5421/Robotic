@@ -36,7 +36,7 @@ export default function MethodologyPage() {
   return (
     <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
       <div className="min-w-0">
-        <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
           Methodology
         </h2>
         <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
@@ -57,7 +57,7 @@ export default function MethodologyPage() {
           <ul className="flex flex-col gap-4">
             {sources.map((source) => (
               <li key={source.name} className="min-w-0">
-                <h4 className="text-sm font-semibold tracking-tight text-ink">
+                <h4 className="font-display text-sm font-bold tracking-tight break-words text-ink">
                   {source.name}
                 </h4>
                 <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-muted">
@@ -116,7 +116,7 @@ export default function MethodologyPage() {
 
       <section className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
         <Card className="p-4 sm:p-6">
-          <h3 className="text-base font-semibold tracking-tight text-ink">
+          <h3 className="font-display text-base font-bold tracking-tight text-ink">
             Update cadence
           </h3>
           <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
@@ -127,7 +127,7 @@ export default function MethodologyPage() {
           </p>
         </Card>
         <Card className="p-4 sm:p-6">
-          <h3 className="text-base font-semibold tracking-tight text-ink">Disclaimer</h3>
+          <h3 className="font-display text-base font-bold tracking-tight text-ink">Disclaimer</h3>
           <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
             RoboIndex is an editorial snapshot, not live market data. Segment
             mixes and some installed-base figures are estimates derived from

@@ -33,13 +33,13 @@ export function OverviewChart() {
     const chartSeries: ChartSeries[] = [
       {
         label: "Market size",
-        color: "#E4572E",
+        color: "var(--color-accent)",
         values: marketSizeSeries.slice(start),
         format: (v) => `$${v.toFixed(1)}B`,
       },
       {
         label: "Installations",
-        color: "#1C2321",
+        color: "var(--color-ink)",
         values: installationsSeries.slice(start),
         format: (v) => `${Math.round(v)}k`,
       },

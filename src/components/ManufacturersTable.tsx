@@ -63,7 +63,7 @@ export function ManufacturersTable() {
 
   return (
     <div className="min-w-0">
-      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-end">
+      <div className="mb-4 flex min-w-0 flex-col flex-wrap gap-3 sm:flex-row sm:items-end">
         <div className="min-w-0 flex-1">
           <label htmlFor="manufacturer-search" className="mb-2 block text-sm text-muted">
             Search manufacturers

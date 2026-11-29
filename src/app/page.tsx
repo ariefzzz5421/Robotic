@@ -41,6 +41,8 @@ function DeltaChip({ value }: { value: number }) {
 interface Kpi {
   label: string;
   note: string;
+  /** Full formatted value, shown as a tooltip if the figure truncates. */
+  title: string;
   children: React.ReactNode;
   chip: React.ReactNode;
 }
@@ -54,6 +56,7 @@ export default function OverviewPage() {
     {
       label: "Industrial robot market, 2025",
       note: "Global market size, all manufacturers",
+      title: `$${latestMarketSize.toFixed(1)}B`,
       children: (
         <CountUp value={latestMarketSize} decimals={1} prefix="$" suffix="B" />
       ),
@@ -62,6 +65,7 @@ export default function OverviewPage() {
     {
       label: "Annual installations, 2025",
       note: "New industrial robots installed worldwide",
+      title: `${latestInstallations.toLocaleString("en-US")}k units`,
       children: (
         <CountUp value={latestInstallations} suffix="k units" />
       ),
@@ -70,12 +74,14 @@ export default function OverviewPage() {
     {
       label: "Average manufacturer growth",
       note: "Mean revenue growth across the 12 tracked makers",
+      title: `${averageGrowth.toFixed(1)}%`,
       children: <CountUp value={averageGrowth} decimals={1} suffix="%" />,
       chip: <Badge tone="neutral">12 makers</Badge>,
     },
     {
       label: "RoboIndex composite",
       note: "Mean composite score, 0–100 scale",
+      title: compositeIndex.toFixed(1),
       children: <CountUp value={compositeIndex} decimals={1} />,
       chip: <Badge tone="sage">2025 edition</Badge>,
     },
@@ -92,7 +98,10 @@ export default function OverviewPage() {
                 <p className="min-w-0 text-sm text-muted">{kpi.label}</p>
                 {kpi.chip}
               </div>
-              <p className="mt-3 font-mono text-2xl font-semibold tracking-tight tabular-nums text-ink sm:text-3xl">
+              <p
+                className="mt-3 min-w-0 truncate font-mono text-[clamp(1.35rem,5vw,1.875rem)] leading-tight font-semibold tracking-tight tabular-nums text-ink"
+                title={kpi.title}
+              >
                 {kpi.children}
               </p>
               <p className="mt-2 text-xs leading-relaxed text-muted">{kpi.note}</p>
@@ -213,7 +222,7 @@ export default function OverviewPage() {
                   className={cn("py-4", i > 0 && "border-t border-line", i === 0 && "pt-0")}
                 >
                   <p className="font-mono text-xs tabular-nums text-muted">{note.date}</p>
-                  <h4 className="mt-1 text-sm font-semibold tracking-tight text-ink">
+                  <h4 className="mt-1 font-display text-sm font-bold tracking-tight text-ink">
                     {note.title}
                   </h4>
                   <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-muted">

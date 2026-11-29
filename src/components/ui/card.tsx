@@ -34,7 +34,7 @@ export function CardTitle({
 }: HTMLAttributes<HTMLHeadingElement>) {
   return (
     <h3
-      className={cn("text-base font-semibold tracking-tight text-ink", className)}
+      className={cn("font-display text-base font-bold tracking-tight text-ink", className)}
       {...props}
     />
   );

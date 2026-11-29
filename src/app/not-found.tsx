@@ -6,7 +6,7 @@ export default function NotFound() {
   return (
     <div className="flex min-w-0 flex-col items-start gap-4 py-12">
       <Logo size={48} />
-      <h2 className="text-2xl font-semibold tracking-tight text-ink">
+      <h2 className="font-display text-2xl font-bold tracking-tight text-ink">
         Page not found
       </h2>
       <p className="max-w-[68ch] text-sm leading-relaxed text-muted">

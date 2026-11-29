@@ -166,7 +166,7 @@ export function InteractiveChart({
                 x2={W - PAD.right}
                 y1={tick.y}
                 y2={tick.y}
-                stroke="#E3E6E0"
+                style={{ stroke: "var(--color-line)" }}
                 strokeWidth="1"
               />
               <text
@@ -174,7 +174,7 @@ export function InteractiveChart({
                 y={tick.y + 3}
                 textAnchor="end"
                 fontSize="10"
-                fill="#5B6660"
+                style={{ fill: "var(--color-muted)" }}
                 fontFamily="var(--font-mono)"
               >
                 {model.scaled[0].format(tick.value)}
@@ -190,7 +190,7 @@ export function InteractiveChart({
               y={tick.y + 3}
               textAnchor="start"
               fontSize="10"
-              fill="#5B6660"
+              style={{ fill: "var(--color-muted)" }}
               fontFamily="var(--font-mono)"
             >
               {model.scaled[1].format(tick.value)}
@@ -208,7 +208,7 @@ export function InteractiveChart({
                 y={height - 8}
                 textAnchor="middle"
                 fontSize="10"
-                fill="#5B6660"
+                style={{ fill: "var(--color-muted)" }}
                 fontFamily="var(--font-mono)"
               >
                 {label}
@@ -221,7 +221,7 @@ export function InteractiveChart({
             <path
               ref={areaRef}
               d={model.areaPath}
-              fill={model.scaled[0].color}
+              style={{ fill: model.scaled[0].color }}
               opacity={0.08}
               stroke="none"
             />
@@ -236,7 +236,7 @@ export function InteractiveChart({
               }}
               d={s.line}
               fill="none"
-              stroke={s.color}
+              style={{ stroke: s.color }}
               strokeWidth="2"
               strokeLinejoin="round"
               strokeLinecap="round"
@@ -251,7 +251,7 @@ export function InteractiveChart({
                 x2={model.x(hoverIndex)}
                 y1={PAD.top}
                 y2={PAD.top + innerH}
-                stroke="#1C2321"
+                style={{ stroke: "var(--color-ink)" }}
                 strokeOpacity="0.25"
                 strokeWidth="1"
               />
@@ -261,8 +261,7 @@ export function InteractiveChart({
                   cx={model.x(hoverIndex)}
                   cy={s.points[hoverIndex]?.y}
                   r="4"
-                  fill="#FFFFFF"
-                  stroke={s.color}
+                  style={{ fill: "var(--color-card)", stroke: s.color }}
                   strokeWidth="2"
                 />
               ))}

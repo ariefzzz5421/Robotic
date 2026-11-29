@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
 import { BookOpenText, Factory, LayoutDashboard, Layers } from "lucide-react";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/components/ui/card";
 
 const navItems = [
@@ -27,7 +28,7 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       <div className="flex items-center gap-3 px-4 pt-6 pb-6">
         <Logo size={36} />
         <div className="min-w-0">
-          <p className="truncate text-base font-semibold tracking-tight text-ink">
+          <p className="truncate font-display text-base font-bold tracking-tight text-ink">
             RoboIndex
           </p>
           <p className="truncate text-xs text-muted">Robotics intelligence</p>
@@ -73,6 +74,10 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="mt-auto px-4 pt-6 pb-6">
+        <div className="mb-4 flex items-center justify-between gap-3">
+          <span className="min-w-0 truncate text-xs text-muted">Theme</span>
+          <ThemeToggle />
+        </div>
         <div className="border-t border-line pt-4">
           <p className="text-xs leading-relaxed text-muted">
             Figures compiled from manufacturer annual reports and IFR World

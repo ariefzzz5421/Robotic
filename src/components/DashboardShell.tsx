@@ -8,6 +8,7 @@ import { SidebarNav } from "./Sidebar";
 import { IndexTape } from "./IndexTape";
 import { SplashScreen } from "./SplashScreen";
 import { Logo } from "./Logo";
+import { ThemeToggle } from "./ThemeToggle";
 
 function pageTitle(pathname: string): string {
   if (pathname === "/") return "Overview";
@@ -27,7 +28,9 @@ export function DashboardShell({ children }: { children: ReactNode }) {
   const pathname = usePathname();
 
   return (
-    <div className="flex min-h-screen w-full max-w-full overflow-x-hidden bg-paper">
+    <div className="flex min-h-screen w-full max-w-full overflow-x-hidden">
+      {/* Ambient glow behind the frame (body carries the paper colour) */}
+      <div aria-hidden="true" className="ambient-glow" />
       <SplashScreen />
 
       {/* Desktop sidebar */}
@@ -40,7 +43,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
         {drawerOpen && (
           <>
             <motion.div
-              className="fixed inset-0 z-40 bg-ink/40 lg:hidden"
+              className="fixed inset-0 z-40 bg-black/40 lg:hidden"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
@@ -70,7 +73,7 @@ export function DashboardShell({ children }: { children: ReactNode }) {
       </AnimatePresence>
 
       {/* Main column */}
-      <div className="flex min-w-0 flex-1 flex-col">
+      <div className="relative flex w-full max-w-full min-w-0 flex-1 flex-col overflow-x-clip">
         <header className="sticky top-0 z-30 border-b border-line bg-paper">
           <div className="flex items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
             <button
@@ -85,13 +88,16 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               <Logo size={28} />
             </span>
             <div className="min-w-0">
-              <h1 className="truncate text-lg font-semibold tracking-tight text-ink sm:text-xl">
+              <h1 className="truncate font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
                 {pageTitle(pathname)}
               </h1>
             </div>
-            <p className="ml-auto hidden shrink-0 font-mono text-xs tabular-nums text-muted sm:block">
-              RoboIndex — 2025 edition
-            </p>
+            <div className="ml-auto flex shrink-0 items-center gap-3">
+              <p className="hidden shrink-0 font-mono text-xs tabular-nums text-muted sm:block">
+                RoboIndex — 2025 edition
+              </p>
+              <ThemeToggle />
+            </div>
           </div>
           <IndexTape />
         </header>

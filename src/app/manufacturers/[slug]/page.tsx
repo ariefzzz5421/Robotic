@@ -38,6 +38,13 @@ function fmtInt(v: number) {
   return v.toLocaleString("en-US");
 }
 
+function fmtCompact(v: number) {
+  return new Intl.NumberFormat("en", {
+    notation: "compact",
+    maximumFractionDigits: 2,
+  }).format(v);
+}
+
 export default async function ManufacturerDetailPage({
   params,
 }: {
@@ -59,12 +66,12 @@ export default async function ManufacturerDetailPage({
   ];
 
   const kpis = [
-    { label: "Robotics revenue", value: `$${m.revenue.toFixed(2)}B`, sub: "Latest fiscal year" },
-    { label: "Shipments", value: `${fmtInt(m.shipments)} units`, sub: "Robots delivered per year" },
-    { label: "Installed base", value: fmtInt(m.installedBase), sub: "Robots in operation" },
-    { label: "Market share", value: `${m.marketShare.toFixed(1)}%`, sub: "Tracked industrial market" },
-    { label: "R&D intensity", value: `${m.rdIntensity.toFixed(1)}%`, sub: "Of robotics revenue" },
-    { label: "Robotics employees", value: fmtInt(m.employees), sub: "Division headcount" },
+    { label: "Robotics revenue", value: `$${m.revenue.toFixed(2)}B`, title: `$${m.revenue.toFixed(2)}B`, sub: "Latest fiscal year" },
+    { label: "Shipments", value: `${fmtInt(m.shipments)} units`, title: `${fmtInt(m.shipments)} units`, sub: "Robots delivered per year" },
+    { label: "Installed base", value: fmtCompact(m.installedBase), title: fmtInt(m.installedBase), sub: "Robots in operation" },
+    { label: "Market share", value: `${m.marketShare.toFixed(1)}%`, title: `${m.marketShare.toFixed(1)}%`, sub: "Tracked industrial market" },
+    { label: "R&D intensity", value: `${m.rdIntensity.toFixed(1)}%`, title: `${m.rdIntensity.toFixed(1)}%`, sub: "Of robotics revenue" },
+    { label: "Robotics employees", value: fmtInt(m.employees), title: fmtInt(m.employees), sub: "Division headcount" },
   ];
 
   const positive = m.growth >= 0;
@@ -84,7 +91,7 @@ export default async function ManufacturerDetailPage({
       <div className="flex min-w-0 flex-wrap items-start gap-4">
         <CompanyMark manufacturer={m} size={56} />
         <div className="min-w-0 flex-1">
-          <h2 className="text-2xl font-semibold tracking-tight text-ink sm:text-3xl">
+          <h2 className="font-display text-2xl font-bold tracking-tight break-words text-ink sm:text-3xl">
             {m.name}
           </h2>
           <p className="mt-1 text-sm text-muted">
@@ -120,8 +127,11 @@ export default async function ManufacturerDetailPage({
       >
         {kpis.map((kpi) => (
           <Card key={kpi.label} className="p-4 sm:p-6">
-            <p className="text-sm text-muted">{kpi.label}</p>
-            <p className="mt-2 font-mono text-xl font-semibold tracking-tight tabular-nums text-ink sm:text-2xl">
+            <p className="min-w-0 text-sm text-muted">{kpi.label}</p>
+            <p
+              className="mt-2 min-w-0 truncate font-mono text-[clamp(1.15rem,4.5vw,1.5rem)] leading-tight font-semibold tracking-tight tabular-nums text-ink"
+              title={kpi.title}
+            >
               {kpi.value}
             </p>
             <p className="mt-1 text-xs text-muted">{kpi.sub}</p>
@@ -155,7 +165,7 @@ export default async function ManufacturerDetailPage({
           </CardHeader>
           <CardContent>
             <BarList
-              color="#7D8B74"
+              color="var(--color-sage)"
               items={m.segmentMix.map((mix) => ({
                 label: mix.segment,
                 value: mix.pct,

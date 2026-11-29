@@ -29,7 +29,7 @@ export function IndexTape() {
   ];
 
   return (
-    <div className="border-b border-line bg-card">
+    <div className="overflow-hidden border-b border-line bg-card">
       <dl className="flex min-w-0 flex-wrap items-stretch gap-x-0 overflow-x-auto px-4 sm:px-6 lg:px-8">
         {items.map((item, i) => (
           <div

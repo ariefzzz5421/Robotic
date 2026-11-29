@@ -23,7 +23,7 @@ export default function SegmentsPage() {
   return (
     <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
       <div className="min-w-0">
-        <h2 className="text-xl font-semibold tracking-tight text-ink sm:text-2xl">
+        <h2 className="font-display text-xl font-bold tracking-tight text-ink sm:text-2xl">
           Market segments
         </h2>
         <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
@@ -63,7 +63,7 @@ export default function SegmentsPage() {
           return (
             <Card key={s.name} className="flex min-w-0 flex-col p-4 sm:p-6">
               <div className="flex items-start justify-between gap-2">
-                <h3 className="min-w-0 text-base font-semibold tracking-tight text-ink">
+                <h3 className="min-w-0 font-display text-base font-bold tracking-tight break-words text-ink">
                   {s.name}
                 </h3>
                 <span
@@ -77,7 +77,10 @@ export default function SegmentsPage() {
                   {s.growth.toFixed(1)}%
                 </span>
               </div>
-              <p className="mt-3 font-mono text-2xl font-semibold tracking-tight tabular-nums text-ink">
+              <p
+                className="mt-3 min-w-0 truncate font-mono text-[clamp(1.35rem,5vw,1.5rem)] leading-tight font-semibold tracking-tight tabular-nums text-ink"
+                title={`$${s.marketSize.toFixed(1)}B`}
+              >
                 ${s.marketSize.toFixed(1)}B
               </p>
               <p className="mt-1 font-mono text-xs tabular-nums text-muted">

@@ -15,13 +15,13 @@ interface BarListProps {
  * Horizontal bar list for rankings and shares. Widths are relative to
  * the largest item; rendering is a plain div bar (no chart library).
  */
-export function BarList({ items, color = "#1C2321" }: BarListProps) {
+export function BarList({ items, color = "var(--color-ink)" }: BarListProps) {
   const max = Math.max(...items.map((i) => i.value), 0) || 1;
   return (
     <ul className="flex flex-col gap-4">
       {items.map((item) => (
         <li key={item.label} className="min-w-0">
-          <div className="mb-1 flex items-baseline justify-between gap-3">
+          <div className="mb-1 flex min-w-0 items-baseline justify-between gap-3">
             <span className="min-w-0 truncate text-sm text-ink">{item.label}</span>
             <span className="shrink-0 font-mono text-sm tabular-nums text-ink">
               {item.display}
