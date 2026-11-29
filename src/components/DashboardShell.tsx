@@ -13,6 +13,7 @@ function pageTitle(pathname: string): string {
   if (pathname === "/") return "Overview";
   if (pathname.startsWith("/manufacturers/")) return "Manufacturer detail";
   if (pathname.startsWith("/manufacturers")) return "Manufacturers";
+  if (pathname.startsWith("/humanoids/")) return "Humanoid detail";
   if (pathname.startsWith("/humanoids")) return "Humanoids";
   if (pathname.startsWith("/segments")) return "Segments";
   if (pathname.startsWith("/methodology")) return "Methodology";
