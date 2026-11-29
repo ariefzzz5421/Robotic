@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { HumanoidCard } from "@/components/HumanoidCard";
-import { humanoids } from "@/data/humanoids";
+import { humanoids, toPublicHumanoid } from "@/data/humanoids";
 
 export const metadata: Metadata = {
   title: "Humanoids — RoboIndex",
@@ -28,15 +28,9 @@ export default function HumanoidsPage() {
         className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3"
       >
         {humanoids.map((h) => (
-          <HumanoidCard key={h.robotName} humanoid={h} />
+          <HumanoidCard key={h.robotName} humanoid={toPublicHumanoid(h)} />
         ))}
       </section>
-
-      <p className="max-w-[68ch] text-xs leading-relaxed text-muted">
-        Editorial ranking — deployment maturity, not a benchmark. Photos via
-        Wikimedia Commons; robots without a freely licensed photo are shown
-        with a placeholder panel.
-      </p>
     </div>
   );
 }

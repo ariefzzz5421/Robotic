@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { ArrowUpRight } from "lucide-react";
 import {
   Card,
   CardContent,
@@ -41,8 +42,8 @@ export default function MethodologyPage() {
         </h2>
         <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
           RoboIndex is an editorial index, compiled once a year from published
-          sources. This page states exactly what goes into the figures, how the
-          composite score is calculated, and what the dataset does not claim.
+          sources. This page states exactly what goes into the figures and how
+          the composite score is calculated.
         </p>
       </div>
 
@@ -66,6 +67,46 @@ export default function MethodologyPage() {
               </li>
             ))}
           </ul>
+          <div className="mt-6 border-t border-line pt-4">
+            <p className="text-xs font-semibold tracking-wider text-muted uppercase">
+              Source
+            </p>
+            <ul className="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+              <li>
+                <a
+                  href="https://ifr.org/worldrobotics/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent-hover underline-offset-4 hover:underline"
+                >
+                  IFR World Robotics
+                  <ArrowUpRight size={12} strokeWidth={1.75} />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.fanuc.co.jp/en/ir/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent-hover underline-offset-4 hover:underline"
+                >
+                  FANUC investor relations
+                  <ArrowUpRight size={12} strokeWidth={1.75} />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.kuka.com/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-xs font-medium text-accent-hover underline-offset-4 hover:underline"
+                >
+                  KUKA
+                  <ArrowUpRight size={12} strokeWidth={1.75} />
+                </a>
+              </li>
+            </ul>
+          </div>
         </CardContent>
       </Card>
 
@@ -114,29 +155,17 @@ export default function MethodologyPage() {
         </CardContent>
       </Card>
 
-      <section className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
-        <Card className="p-4 sm:p-6">
-          <h3 className="font-display text-base font-bold tracking-tight text-ink">
-            Update cadence
-          </h3>
-          <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
-            The dataset is revised once a year, after the majority of tracked
-            manufacturers have published annual results and the IFR has released
-            its installation figures. Figures are not updated between editions,
-            and the edition year is shown on every page.
-          </p>
-        </Card>
-        <Card className="p-4 sm:p-6">
-          <h3 className="font-display text-base font-bold tracking-tight text-ink">Disclaimer</h3>
-          <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
-            RoboIndex is an editorial snapshot, not live market data. Segment
-            mixes and some installed-base figures are estimates derived from
-            partial disclosures. Nothing on this site is investment advice, and
-            figures should be verified against the original filings before being
-            cited in financial decisions.
-          </p>
-        </Card>
-      </section>
+      <Card className="p-4 sm:p-6">
+        <h3 className="font-display text-base font-bold tracking-tight text-ink">
+          Update cadence
+        </h3>
+        <p className="mt-2 max-w-[68ch] text-sm leading-relaxed text-muted">
+          The dataset is revised once a year, after the majority of tracked
+          manufacturers have published annual results and the IFR has released
+          its installation figures. Figures are not updated between editions,
+          and the edition year is shown on every page.
+        </p>
+      </Card>
     </div>
   );
 }

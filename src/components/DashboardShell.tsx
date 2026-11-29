@@ -1,9 +1,10 @@
 "use client";
 
 import { useState, type ReactNode } from "react";
+import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { SidebarNav } from "./Sidebar";
 import { SplashScreen } from "./SplashScreen";
 import { Logo } from "./Logo";
@@ -15,6 +16,7 @@ function pageTitle(pathname: string): string {
   if (pathname.startsWith("/manufacturers")) return "Manufacturers";
   if (pathname.startsWith("/humanoids/")) return "Humanoid detail";
   if (pathname.startsWith("/humanoids")) return "Humanoids";
+  if (pathname.startsWith("/articles/")) return "Article";
   if (pathname.startsWith("/segments")) return "Segments";
   if (pathname.startsWith("/methodology")) return "Methodology";
   return "RoboIndex";
@@ -106,13 +108,27 @@ export function DashboardShell({ children }: { children: ReactNode }) {
           {children}
         </main>
 
-        <footer className="border-t border-line px-4 py-6 sm:px-6 lg:px-8">
-          <p className="max-w-[68ch] text-xs leading-relaxed text-muted">
-            RoboIndex is an editorial index. Figures are compiled from
-            manufacturer annual reports and IFR World Robotics estimates and
-            published as an annual snapshot (2025 edition). They are not live
-            market data and are not investment advice.
-          </p>
+        <footer className="border-t border-line px-4 py-4 sm:px-6 lg:px-8">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+            <span className="text-xs font-semibold tracking-wider text-ink uppercase">
+              Source
+            </span>
+            <a
+              href="https://ifr.org/worldrobotics/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1 text-xs font-medium text-accent-hover underline-offset-4 hover:underline"
+            >
+              IFR World Robotics
+              <ArrowUpRight size={12} strokeWidth={1.75} />
+            </a>
+            <Link
+              href="/methodology"
+              className="text-xs font-medium text-accent-hover underline-offset-4 hover:underline"
+            >
+              Methodology
+            </Link>
+          </div>
         </footer>
       </div>
     </div>

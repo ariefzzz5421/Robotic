@@ -1,11 +1,16 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react";
 import { Badge, Card, CardContent, CardHeader, CardTitle } from "@/components/ui";
 import { CompanyLogo } from "@/components/CompanyLogo";
 import { HumanoidHero } from "@/components/HumanoidHero";
-import { getHumanoid, humanoids, type Humanoid } from "@/data/humanoids";
+import {
+  getHumanoid,
+  humanoids,
+  toPublicHumanoid,
+  type Humanoid,
+} from "@/data/humanoids";
 import { cn } from "@/components/ui/card";
 
 const typeTones: Record<Humanoid["companyType"], "accent" | "sage" | "neutral"> = {
@@ -36,7 +41,8 @@ function financeCard(h: Humanoid): {
   label: string;
   value: string;
   sub: string | null;
-  note: string;
+  sourceName: string;
+  sourceUrl: string;
 } {
   switch (h.finance.kind) {
     case "valuation":
@@ -47,21 +53,24 @@ function financeCard(h: Humanoid): {
           h.finance.year !== null
             ? `Reported ${h.finance.year}`
             : "No figure publicly disclosed",
-        note: "Private company — valuation from public funding reports, not a market price.",
+        sourceName: h.finance.sourceName,
+        sourceUrl: h.finance.sourceUrl,
       };
     case "listed":
       return {
         label: "Listed",
         value: h.finance.label,
         sub: "Publicly traded",
-        note: "Listed company — its market value moves with the share price; the humanoid programme is one part of the group.",
+        sourceName: h.finance.sourceName,
+        sourceUrl: h.finance.sourceUrl,
       };
     case "parent":
       return {
         label: "Parent company",
         value: h.finance.label,
         sub: "Subsidiary",
-        note: `${h.company.split(" (")[0]} is not separately listed; it sits inside ${h.finance.label}.`,
+        sourceName: h.finance.sourceName,
+        sourceUrl: h.finance.sourceUrl,
       };
   }
 }
@@ -126,7 +135,7 @@ export default async function HumanoidDetailPage({
       </div>
 
       {/* Hero photo / fallback panel */}
-      <HumanoidHero humanoid={h} />
+      <HumanoidHero humanoid={toPublicHumanoid(h)} />
 
       {/* Stat grid */}
       <dl className="grid grid-cols-2 gap-px overflow-hidden rounded-xl border border-line bg-line lg:grid-cols-4">
@@ -157,8 +166,19 @@ export default async function HumanoidDetailPage({
             {finance.value}
           </p>
           {finance.sub && <p className="mt-1 text-xs text-muted">{finance.sub}</p>}
-          <p className="mt-4 border-t border-line pt-4 text-xs leading-relaxed text-muted">
-            {finance.note}
+          <p className="mt-4 flex items-center gap-1.5 border-t border-line pt-4">
+            <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">
+              Source
+            </span>
+            <a
+              href={finance.sourceUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-0.5 text-xs font-medium text-accent-hover underline-offset-4 hover:underline"
+            >
+              {finance.sourceName}
+              <ArrowUpRight size={12} strokeWidth={1.75} />
+            </a>
           </p>
         </Card>
 

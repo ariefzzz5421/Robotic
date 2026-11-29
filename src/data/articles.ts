@@ -1,0 +1,160 @@
+/*
+ * RoboIndex analysis articles — 2025 edition.
+ *
+ * Every figure in these articles is drawn from the RoboIndex datasets
+ * (src/data/robotics.ts, src/data/humanoids.ts) or from the public
+ * sources linked at the foot of each article. No placeholder content.
+ */
+
+export interface ArticleMetric {
+  label: string;
+  value: string;
+}
+
+export interface ArticleSource {
+  label: string;
+  url: string;
+}
+
+export interface Article {
+  slug: string;
+  title: string;
+  /** ISO date, November 2025 (edition-consistent). */
+  dateISO: string;
+  summary: string;
+  metrics: ArticleMetric[];
+  body: string[];
+  sources: ArticleSource[];
+}
+
+export const articles: Article[] = [
+  {
+    slug: "humanoid-race-deployment",
+    title: "Humanoids in 2025: deployment reality beats demo reels",
+    dateISO: "2025-11-27",
+    summary:
+      "Ten humanoid robots, ranked by what they actually do all day: one works paid warehouse shifts, one ships from a web store, and the most valuable company in the field is still in pilot production.",
+    metrics: [
+      { label: "Commercially deployed", value: "1 of 10" },
+      { label: "Figure AI valuation", value: "$39B" },
+      { label: "Unitree G1 price", value: "from $16,000" },
+      { label: "Humanoid segment growth", value: "+42.5%" },
+    ],
+    body: [
+      "The RoboIndex humanoid ranking is ordered by deployment maturity, and the top of the table looks nothing like a funding announcement. Only one of the ten robots — Agility Robotics' Digit — works paid commercial shifts, moving totes in production warehouses for GXO Logistics under the first robots-as-a-service agreement signed for a humanoid, with Amazon also testing the platform. Everything below that line is, to varying degrees, a promise.",
+      "The clearest divide is between shipping and trialling. Unitree's G1 can be ordered today from about $16,000, a price below many industrial robot arms, and it ships in volume to research labs and developers. Tesla's Optimus, by contrast, still runs internal tasks inside Tesla's own factories while the company iterates toward a production version — the largest manufacturing organisation on the list has the least externally visible deployment.",
+      "The money tells a different story from the deployments. Figure AI's September 2025 Series C — more than $1 billion committed — valued the company at $39 billion, roughly twenty-three times Unitree's $1.7 billion mark from its June 2025 Series C and nearly eight times Apptronik's reported $5 billion. Figure 03 is in pilot production, with a completed BMW plant deployment behind it and its BotQ factory scaling output, but on deployment evidence alone it would not top this ranking.",
+      "Business models are splitting three ways. Warehouse-first machines (Digit, and Apptronik's Apollo, in pilots with Mercedes-Benz and GXO) sell labour substitution into buildings designed for people. Home-first machines — 1X's NEO Gamma, now in early home trials — sell a longer autonomy roadmap. Platform machines (Fourier's GR-2, Engineered Arts' Ameca, which does not walk) sell research and interaction value rather than work output.",
+      "The segment context explains the capital. Humanoids are the smallest segment in the RoboIndex dataset at $1.6 billion, but the fastest growing at +42.5% in 2025. Investors are pricing the growth rate, not the installed base — which is why this ranking weights paid shifts and shipped units over round sizes, and why its order should be expected to change faster than any other table in the index.",
+    ],
+    sources: [
+      {
+        label: "TechCrunch — Figure reaches $39B valuation",
+        url: "https://techcrunch.com/2025/09/16/figure-reaches-39b-valuation-in-latest-funding-round/",
+      },
+      {
+        label: "Agility Robotics",
+        url: "https://www.agilityrobotics.com/",
+      },
+      {
+        label: "Unitree G1",
+        url: "https://www.unitree.com/g1",
+      },
+      {
+        label: "IFR World Robotics",
+        url: "https://ifr.org/worldrobotics/",
+      },
+    ],
+  },
+  {
+    slug: "industrial-robot-market-2025",
+    title: "The industrial robot market in 2025: $23.4B and still compounding",
+    dateISO: "2025-11-24",
+    summary:
+      "The global industrial robot market reached $23.4 billion in 2025, up 8.3% on the year, with 542,000 new installations and a RoboIndex composite of 75.9 across the twelve tracked manufacturers.",
+    metrics: [
+      { label: "Market size, 2025", value: "$23.4B" },
+      { label: "Growth", value: "+8.3% YoY" },
+      { label: "Installations, 2025", value: "542k units" },
+      { label: "RoboIndex composite", value: "75.9" },
+    ],
+    body: [
+      "The industrial robot market grew to $23.4 billion in 2025, an 8.3% increase on 2024's $21.6 billion and the strongest annual expansion in the RoboIndex series since the post-pandemic rebound. Annual installations reached 542,000 units, a fourth consecutive year above 500,000 on IFR World Robotics figures compiled for this edition, with the growth rate in value terms running well ahead of unit growth.",
+      "Set against the decade, 2025 extends a long compounding run rather than breaking one. The market has grown from $12.4 billion in 2015 to $23.4 billion in 2025 — a 6.6% compound annual rate — while installations rose from 381,000 to 542,000 units over the same period. The two series move together but not in lockstep: value has grown roughly twice as fast as volume across the decade, a sign that the average installed system keeps getting more capable, and more expensive.",
+      "The path was not smooth. The series contracts twice: in 2019, when market size slipped from $16.9 billion to $15.9 billion, and in 2020, when the pandemic pushed it to $15.2 billion and installations fell to 402,000 units. The 2021 snap-back — installations up to 486,000 — and the steadier climb since 2022 suggest the industry now grows through cycles rather than being reset by them.",
+      "Underneath the headline, growth is unevenly shared. Average revenue growth across the twelve tracked manufacturers is 5.3%, but the spread runs from Doosan Robotics at +18.4% and Universal Robots at +12.6% — both collaborative-robot specialists — down to OMRON Adept at −1.4%. The challengers growing fastest are concentrated in the segments where the work is newest: collaborative arms, palletizing and logistics.",
+      "The RoboIndex composite for 2025 stands at 75.9, the mean score of the twelve tracked makers, with FANUC at the top on 94. The number to watch in the next edition is whether market growth can hold above the decade's 6.6% compound rate now that the post-pandemic rebound years are fully behind the series — on the 2025 print, it can.",
+    ],
+    sources: [
+      { label: "IFR World Robotics", url: "https://ifr.org/worldrobotics/" },
+      { label: "IFR press releases", url: "https://ifr.org/ifr-press-releases" },
+    ],
+  },
+  {
+    slug: "fanuc-abb-share-race",
+    title: "FANUC vs ABB: the share race at the top of the table",
+    dateISO: "2025-11-17",
+    summary:
+      "FANUC holds 16.8% of the tracked industrial-robot market to ABB's 14.9%, and the top five makers control 60.9% between them — a concentrated summit above a fragmented long tail.",
+    metrics: [
+      { label: "FANUC share", value: "16.8%" },
+      { label: "ABB Robotics share", value: "14.9%" },
+      { label: "Top five combined", value: "60.9%" },
+      { label: "Others", value: "39.1%" },
+    ],
+    body: [
+      "The top of the industrial-robot market is a two-company race with a long gap behind it. FANUC holds 16.8% of the tracked market in the 2025 edition, ahead of ABB Robotics on 14.9% — a margin of 1.9 points. KUKA (11.6%) and Yaskawa (11.2%) form the second pair, and Kawasaki (6.4%) completes a top five that between them account for 60.9% of the market.",
+      "The concentration cuts both ways. The top two alone hold 31.7%, yet the remaining 39.1% is genuinely fragmented: the seven other manufacturers tracked by RoboIndex account for 23.6 points of it, and suppliers outside the index hold the remaining 15.5 points. This is an oligopoly at the summit sitting on top of a long tail of specialists — no single challenger is close to the leaders, but the leaders are nowhere near the whole market.",
+      "FANUC's lead rests on the installed base more than on any single year. Its cumulative fleet of 1.05 million robots is roughly double ABB's 550,000 and comfortably ahead of Yaskawa's 580,000 — the second-largest fleet in the index, despite Yaskawa sitting fourth on share. FANUC also shipped the most robots in the latest year (92,000 units to ABB's 78,000) and converted that into the index's highest robotics revenue, $5.8 billion against ABB's $5.2 billion. Its composite score of 94 leads ABB's 91.",
+      "The two leaders are not running the same business. FANUC's segment mix is 92% industrial arms — a focused bet on the core product. ABB's mix is broader: 74% industrial arms, 14% collaborative robots and 12% AMR and logistics. ABB is positioned for the segments that are growing fastest; FANUC is positioned to defend the segment that is still by far the largest.",
+      "What could move the race is growth mix, not price. Collaborative robots and logistics automation are compounding far faster than the core arm market, which favours ABB's breadth — but FANUC spends a larger share of revenue on R&D (6.8% against ABB's 5.4%) and its fleet advantage compounds every year it out-ships the field. On the 2025 numbers, the gap is stable: close enough to contest, wide enough that one good year will not close it.",
+    ],
+    sources: [
+      {
+        label: "FANUC investor relations",
+        url: "https://www.fanuc.co.jp/en/ir/",
+      },
+      { label: "KUKA", url: "https://www.kuka.com/" },
+      { label: "IFR World Robotics", url: "https://ifr.org/worldrobotics/" },
+    ],
+  },
+  {
+    slug: "installations-rebound",
+    title: "Installations: a high plateau, not a spike",
+    dateISO: "2025-11-10",
+    summary:
+      "Global installations reached 542,000 units in 2025, up 2.7% — the fourth straight year above 500,000, and a pattern that now reads as a durable plateau rather than a post-pandemic surge.",
+    metrics: [
+      { label: "Installations, 2025", value: "542k units" },
+      { label: "Growth", value: "+2.7% YoY" },
+      { label: "Trough, 2020", value: "402k units" },
+      { label: "Change since 2015", value: "+42%" },
+    ],
+    body: [
+      "Global industrial robot installations reached 542,000 units in 2025, up 2.7% on 2024's 528,000. It is the fourth consecutive year above 500,000 units — 531,000 in 2022, 519,000 in 2023, 528,000 in 2024, 542,000 in 2025 — and that persistence matters more than the modest growth rate. What looked in 2021 like a post-pandemic snap-back has settled into a plateau at a historically high level.",
+      "The decade's shape explains why the plateau is significant. Installations climbed from 381,000 in 2015 to 471,000 in 2018, fell back through the trade and pandemic years to 402,000 in 2020, then jumped to 486,000 in 2021 and 531,000 in 2022. Even the soft year in the recent run — 2023's dip to 519,000, down 2.3% — held comfortably above every pre-2021 figure in the series.",
+      "Units and value are telling different stories, and the gap is the interesting part. Installations grew 2.7% in 2025 while market value grew 8.3%. When revenue compounds three times faster than volume, the mix is shifting — toward higher-payload and higher-precision systems, integrated cells, and the software and service contracts attached to them — rather than factories simply buying more of the same robots.",
+      "Flow becomes stock. The twelve manufacturers tracked by RoboIndex now report a combined installed base of about 3.63 million robots, and every plateau year adds another half-million units to the operating fleet. That stock is the industry's annuity: it drives demand for spares, servicing, retrofits and eventual like-for-like replacement, and it keeps growing even in years when new installations merely hold steady.",
+      "The risk to the plateau is concentration, not demand collapse: installations at this level depend on automotive and electronics capex cycles staying open. But with four years above 500,000 in a row and a replacement cohort from the 2015–2018 expansion now ageing into renewal, the floor under annual installations looks structurally higher than it was a decade ago.",
+    ],
+    sources: [
+      { label: "IFR World Robotics", url: "https://ifr.org/worldrobotics/" },
+      { label: "IFR press releases", url: "https://ifr.org/ifr-press-releases" },
+    ],
+  },
+];
+
+export function getArticle(slug: string): Article | undefined {
+  return articles.find((a) => a.slug === slug);
+}
+
+const MONTHS = [
+  "Jan", "Feb", "Mar", "Apr", "May", "Jun",
+  "Jul", "Aug", "Sep", "Oct", "Nov", "Dec",
+];
+
+/** "2025-11-24" → "24 Nov 2025" (no Date parsing, no timezone drift). */
+export function formatArticleDate(dateISO: string): string {
+  const [year, month, day] = dateISO.split("-");
+  return `${Number(day)} ${MONTHS[Number(month) - 1]} ${year}`;
+}

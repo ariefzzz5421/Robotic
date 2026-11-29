@@ -1,15 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import { Bot } from "lucide-react";
-import type { Humanoid } from "@/data/humanoids";
+import { ArrowUpRight, Bot } from "lucide-react";
+import type { PublicHumanoid } from "@/data/humanoids";
 
 /**
  * Detail-page hero: the Commons photo when one exists (and loads),
  * otherwise the same designed fallback panel as the ranking card,
  * at a taller hero aspect. A broken image never shows.
  */
-export function HumanoidHero({ humanoid }: { humanoid: Humanoid }) {
+export function HumanoidHero({ humanoid }: { humanoid: PublicHumanoid }) {
   const [imgFailed, setImgFailed] = useState(false);
   const showImage = humanoid.imageUrl !== null && !imgFailed;
 
@@ -33,16 +33,23 @@ export function HumanoidHero({ humanoid }: { humanoid: Humanoid }) {
             <span className="font-display text-6xl font-bold tracking-tight text-ink/25 sm:text-7xl">
               {humanoid.robotName.charAt(0)}
             </span>
-            <span className="px-4 text-center text-xs text-muted">
-              No freely licensed photo of {humanoid.robotName} is available
-              yet.
-            </span>
           </div>
         )}
       </div>
-      {showImage && humanoid.imageCredit && (
-        <figcaption className="mt-2 text-[11px] leading-relaxed text-muted/80">
-          {humanoid.imageCredit}
+      {showImage && humanoid.sourceUrl && (
+        <figcaption className="mt-2 flex items-center gap-1.5">
+          <span className="text-[11px] font-semibold tracking-wider text-muted uppercase">
+            Source
+          </span>
+          <a
+            href={humanoid.sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-0.5 text-[11px] font-medium text-accent-hover underline-offset-4 hover:underline"
+          >
+            Wikimedia Commons
+            <ArrowUpRight size={11} strokeWidth={1.75} />
+          </a>
         </figcaption>
       )}
     </figure>

@@ -9,6 +9,8 @@ import {
   CardTitle,
 } from "@/components/ui";
 import { CountUp } from "@/components/CountUp";
+import { ArticleCard } from "@/components/ArticleCard";
+import { articles } from "@/data/articles";
 import { MarketOverview } from "@/components/MarketOverview";
 import { OverviewChart } from "@/components/OverviewChart";
 import { CompanyMark } from "@/components/CompanyMark";
@@ -174,6 +176,23 @@ export default function OverviewPage() {
             </Link>
           </CardContent>
         </Card>
+      </section>
+
+      {/* Analysis — article previews; full text on /articles/[slug] */}
+      <section id="analysis" aria-label="Analysis" className="min-w-0 scroll-mt-24">
+        <div className="mb-4 min-w-0">
+          <h3 className="font-display text-lg font-bold tracking-tight text-ink sm:text-xl">
+            Analysis
+          </h3>
+          <p className="mt-1 text-sm text-muted">
+            What the edition&apos;s numbers mean, article by article.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {articles.map((article) => (
+            <ArticleCard key={article.slug} article={article} />
+          ))}
+        </div>
       </section>
 
       {/* Segment share + index notes */}

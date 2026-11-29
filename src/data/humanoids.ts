@@ -15,9 +15,15 @@
 export type CompanyType = "Private" | "Public" | "Big Tech";
 
 export type HumanoidFinance =
-  | { kind: "valuation"; label: string; year: number | null }
-  | { kind: "listed"; label: string }
-  | { kind: "parent"; label: string };
+  | {
+      kind: "valuation";
+      label: string;
+      year: number | null;
+      sourceName: string;
+      sourceUrl: string;
+    }
+  | { kind: "listed"; label: string; sourceName: string; sourceUrl: string }
+  | { kind: "parent"; label: string; sourceName: string; sourceUrl: string };
 
 export interface Humanoid {
   rank: number;
@@ -42,8 +48,13 @@ export interface Humanoid {
   about: string;
   /** Wikimedia Commons Special:FilePath URL, or null for the fallback panel. */
   imageUrl: string | null;
-  /** Commons file-page credit line, or null when there is no photo. */
+  /**
+   * Raw Commons credit line — backend metadata only (data provenance);
+   * never rendered in the UI (v4 Section 2). Null when there is no photo.
+   */
   imageCredit: string | null;
+  /** Canonical Commons file page for the photo (UI `Source` link), or null. */
+  sourceUrl: string | null;
 }
 
 export const humanoids: Humanoid[] = [
@@ -57,7 +68,12 @@ export const humanoids: Humanoid[] = [
     country: "USA",
     hq: "Austin, USA",
     founded: 2003,
-    finance: { kind: "listed", label: "NASDAQ: TSLA" },
+    finance: {
+      kind: "listed",
+      label: "NASDAQ: TSLA",
+      sourceName: "Tesla Investor Relations",
+      sourceUrl: "https://ir.tesla.com/",
+    },
     status: "In development · factory trials",
     heightCm: 173,
     weightKg: 57,
@@ -68,6 +84,8 @@ export const humanoids: Humanoid[] = [
       "https://commons.wikimedia.org/wiki/Special:FilePath/Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg?width=900",
     imageCredit:
       "Photo: Wikimedia Commons — Optimus bot at Tesla showroom - 20251118 - 01.jpg",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Optimus_bot_at_Tesla_showroom_-_20251118_-_01.jpg",
   },
   {
     rank: 2,
@@ -79,7 +97,14 @@ export const humanoids: Humanoid[] = [
     country: "USA",
     hq: "Sunnyvale, USA",
     founded: 2022,
-    finance: { kind: "valuation", label: "$39B", year: 2025 },
+    finance: {
+      kind: "valuation",
+      label: "$39B",
+      year: 2025,
+      sourceName: "TechCrunch",
+      sourceUrl:
+        "https://techcrunch.com/2025/09/16/figure-reaches-39b-valuation-in-latest-funding-round/",
+    },
     status: "Pilot production",
     heightCm: 168,
     weightKg: 60,
@@ -88,6 +113,7 @@ export const humanoids: Humanoid[] = [
       "Figure 03 is the third-generation humanoid from Figure AI, designed around manufacturability and powered by Helix, the company's vision-language-action model. Figure built its profile on a deployment at BMW Manufacturing in South Carolina and is scaling output at its BotQ factory toward commercial rollouts in factories and, later, homes.",
     imageUrl: null,
     imageCredit: null,
+    sourceUrl: null,
   },
   {
     rank: 3,
@@ -99,7 +125,14 @@ export const humanoids: Humanoid[] = [
     country: "China",
     hq: "Hangzhou, China",
     founded: 2016,
-    finance: { kind: "valuation", label: "$1.7B", year: 2025 },
+    finance: {
+      kind: "valuation",
+      label: "$1.7B",
+      year: 2025,
+      sourceName: "The Robot Report",
+      sourceUrl:
+        "https://www.therobotreport.com/unitree-becomes-a-legged-robot-unicorn-with-series-c-funding/",
+    },
     status: "Shipping now",
     heightCm: 132,
     weightKg: 35,
@@ -110,6 +143,8 @@ export const humanoids: Humanoid[] = [
       "https://commons.wikimedia.org/wiki/Special:FilePath/Unitree_G1_Humanoid_Robot_-_Goodwood_Festival_of_Speed_(55631834179).jpg?width=900",
     imageCredit:
       "Photo: Wikimedia Commons — Unitree G1 Humanoid Robot - Goodwood Festival of Speed (55631834179).jpg",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Unitree_G1_Humanoid_Robot_-_Goodwood_Festival_of_Speed_(55631834179).jpg",
   },
   {
     rank: 4,
@@ -121,7 +156,13 @@ export const humanoids: Humanoid[] = [
     country: "Norway / USA",
     hq: "Norway & USA",
     founded: 2014,
-    finance: { kind: "valuation", label: "$820M", year: 2024 },
+    finance: {
+      kind: "valuation",
+      label: "$820M",
+      year: 2024,
+      sourceName: "Wikipedia",
+      sourceUrl: "https://en.wikipedia.org/wiki/1X_Technologies",
+    },
     status: "Home trials · pre-order",
     heightCm: 165,
     weightKg: 30,
@@ -130,6 +171,7 @@ export const humanoids: Humanoid[] = [
       "NEO Gamma is 1X's soft-bodied home humanoid, wrapped in a knitted suit with tendon-driven actuation designed to be safe around people and furniture. Rather than factories, 1X is targeting household chores, placing early units in real homes to gather the training data its autonomy stack needs.",
     imageUrl: null,
     imageCredit: null,
+    sourceUrl: null,
   },
   {
     rank: 5,
@@ -141,7 +183,12 @@ export const humanoids: Humanoid[] = [
     country: "USA",
     hq: "Waltham, USA",
     founded: 1992,
-    finance: { kind: "parent", label: "Hyundai Motor Group" },
+    finance: {
+      kind: "parent",
+      label: "Hyundai Motor Group",
+      sourceName: "Boston Dynamics",
+      sourceUrl: "https://www.bostondynamics.com/about",
+    },
     status: "Enterprise pilots",
     heightCm: 190,
     weightKg: 90,
@@ -150,6 +197,7 @@ export const humanoids: Humanoid[] = [
       "The electric Atlas is the production successor to Boston Dynamics' hydraulic research icon, with 56 degrees of freedom, joints that rotate beyond human range and a battery the robot swaps itself. Owned by Hyundai Motor Group, Boston Dynamics is piloting Atlas in manufacturing operations as it turns a decade of research into a commercial product.",
     imageUrl: null,
     imageCredit: null,
+    sourceUrl: null,
   },
   {
     rank: 6,
@@ -161,7 +209,13 @@ export const humanoids: Humanoid[] = [
     country: "USA",
     hq: "Salem, USA",
     founded: 2015,
-    finance: { kind: "valuation", label: "$2.2B", year: 2025 },
+    finance: {
+      kind: "valuation",
+      label: "$2.2B",
+      year: 2025,
+      sourceName: "Sacra",
+      sourceUrl: "https://sacra.com/c/agility-robotics/",
+    },
     status: "Commercially deployed",
     heightCm: 175,
     weightKg: 63,
@@ -170,6 +224,7 @@ export const humanoids: Humanoid[] = [
       "Digit is a two-legged warehouse humanoid built for one job: moving totes and boxes in facilities designed for people. It is the ranking's deployment leader, working paid shifts for GXO Logistics — the first humanoid deployed under a commercial robots-as-a-service agreement — with Amazon also testing the platform.",
     imageUrl: null,
     imageCredit: null,
+    sourceUrl: null,
   },
   {
     rank: 7,
@@ -181,7 +236,14 @@ export const humanoids: Humanoid[] = [
     country: "USA",
     hq: "Austin, USA",
     founded: 2016,
-    finance: { kind: "valuation", label: "$5B", year: 2025 },
+    finance: {
+      kind: "valuation",
+      label: "$5B",
+      year: 2025,
+      sourceName: "Dealroom",
+      sourceUrl:
+        "https://dealroom.co/news/123434-apptronik-advances-toward-500m-funding-target-at-a-5b-valuation/",
+    },
     status: "Warehouse pilots",
     heightCm: 173,
     weightKg: 73,
@@ -190,6 +252,7 @@ export const humanoids: Humanoid[] = [
       "Apollo is Apptronik's warehouse-and-factory humanoid, spun out of the University of Texas at Austin team that helped build NASA's Valkyrie robot. It is in pilots with Mercedes-Benz and GXO Logistics, and Apptronik works with Google DeepMind on the Gemini Robotics models that power its behaviour.",
     imageUrl: null,
     imageCredit: null,
+    sourceUrl: null,
   },
   {
     rank: 8,
@@ -201,7 +264,12 @@ export const humanoids: Humanoid[] = [
     country: "China",
     hq: "Shenzhen, China",
     founded: 2012,
-    finance: { kind: "listed", label: "HKEX: 9880" },
+    finance: {
+      kind: "listed",
+      label: "HKEX: 9880",
+      sourceName: "Hong Kong Stock Exchange",
+      sourceUrl: "https://www.hkex.com.hk/",
+    },
     status: "Industrial orders",
     heightCm: 176,
     weightKg: 70,
@@ -210,6 +278,7 @@ export const humanoids: Humanoid[] = [
       "Walker S2 is UBTech's industrial humanoid for automotive production lines, notable for autonomously swapping its own battery in about three minutes so it can run around the clock. Earlier Walker S models have been deployed on automotive lines including BYD's and Zeekr's, and UBTech reports growing industrial orders for the S2.",
     imageUrl: null,
     imageCredit: null,
+    sourceUrl: null,
   },
   {
     rank: 9,
@@ -221,7 +290,13 @@ export const humanoids: Humanoid[] = [
     country: "China",
     hq: "Shanghai, China",
     founded: 2015,
-    finance: { kind: "valuation", label: "$1.2B", year: 2025 },
+    finance: {
+      kind: "valuation",
+      label: "$1.2B",
+      year: 2025,
+      sourceName: "The Robotics Media",
+      sourceUrl: "https://theroboticsmedia.com/company/fourier-intelligence",
+    },
     status: "Research platform",
     heightCm: 175,
     weightKg: 63,
@@ -230,6 +305,7 @@ export const humanoids: Humanoid[] = [
       "GR-2 is Fourier's full-size humanoid platform, built by a Shanghai company that made its name in rehabilitation robotics and exoskeletons. With force-sensing actuation and dexterous hands across 53 degrees of freedom, it is aimed primarily at research institutions and developers building embodied-AI applications.",
     imageUrl: null,
     imageCredit: null,
+    sourceUrl: null,
   },
   {
     rank: 10,
@@ -241,7 +317,13 @@ export const humanoids: Humanoid[] = [
     country: "UK",
     hq: "Falmouth, UK",
     founded: 2004,
-    finance: { kind: "valuation", label: "Undisclosed", year: null },
+    finance: {
+      kind: "valuation",
+      label: "Undisclosed",
+      year: null,
+      sourceName: "Engineered Arts",
+      sourceUrl: "https://www.engineeredarts.co.uk/",
+    },
     status: "Research / interaction",
     heightCm: 187,
     weightKg: 49,
@@ -251,9 +333,24 @@ export const humanoids: Humanoid[] = [
     imageUrl:
       "https://commons.wikimedia.org/wiki/Special:FilePath/Ameca_Generation_1.jpg?width=900",
     imageCredit: "Photo: Wikimedia Commons — Ameca Generation 1.jpg",
+    sourceUrl:
+      "https://commons.wikimedia.org/wiki/File:Ameca_Generation_1.jpg",
   },
 ];
 
 export function getHumanoid(slug: string): Humanoid | undefined {
   return humanoids.find((h) => h.slug === slug);
+}
+
+/**
+ * Client-safe view of a humanoid: the raw `imageCredit` provenance
+ * string is backend metadata and is stripped before the object is
+ * passed to client components, so it never reaches rendered output.
+ */
+export type PublicHumanoid = Omit<Humanoid, "imageCredit">;
+
+export function toPublicHumanoid(h: Humanoid): PublicHumanoid {
+  const copy: Partial<Humanoid> = { ...h };
+  delete copy.imageCredit;
+  return copy as PublicHumanoid;
 }
