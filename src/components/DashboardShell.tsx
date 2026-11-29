@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Menu, X } from "lucide-react";
 import { SidebarNav } from "./Sidebar";
-import { IndexTape } from "./IndexTape";
 import { SplashScreen } from "./SplashScreen";
 import { Logo } from "./Logo";
 import { ThemeToggle } from "./ThemeToggle";
@@ -14,6 +13,7 @@ function pageTitle(pathname: string): string {
   if (pathname === "/") return "Overview";
   if (pathname.startsWith("/manufacturers/")) return "Manufacturer detail";
   if (pathname.startsWith("/manufacturers")) return "Manufacturers";
+  if (pathname.startsWith("/humanoids")) return "Humanoids";
   if (pathname.startsWith("/segments")) return "Segments";
   if (pathname.startsWith("/methodology")) return "Methodology";
   return "RoboIndex";
@@ -21,7 +21,7 @@ function pageTitle(pathname: string): string {
 
 /**
  * Dashboard frame: persistent left sidebar on desktop, slide-in drawer
- * under lg, top bar with the page title, and the index tape beneath it.
+ * under lg, and a top bar with the page title.
  */
 export function DashboardShell({ children }: { children: ReactNode }) {
   const [drawerOpen, setDrawerOpen] = useState(false);
@@ -99,7 +99,6 @@ export function DashboardShell({ children }: { children: ReactNode }) {
               <ThemeToggle />
             </div>
           </div>
-          <IndexTape />
         </header>
 
         <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">

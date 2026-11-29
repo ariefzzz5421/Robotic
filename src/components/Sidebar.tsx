@@ -3,14 +3,16 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { motion } from "motion/react";
-import { BookOpenText, Factory, LayoutDashboard, Layers } from "lucide-react";
+import { BookOpenText, Bot, Factory, LayoutDashboard, Layers } from "lucide-react";
 import { Logo } from "./Logo";
+import { SidebarSearch } from "./SidebarSearch";
 import { ThemeToggle } from "./ThemeToggle";
 import { cn } from "@/components/ui/card";
 
 const navItems = [
   { href: "/", label: "Overview", icon: LayoutDashboard },
   { href: "/manufacturers", label: "Manufacturers", icon: Factory },
+  { href: "/humanoids", label: "Humanoids", icon: Bot },
   { href: "/segments", label: "Segments", icon: Layers },
   { href: "/methodology", label: "Methodology", icon: BookOpenText },
 ];
@@ -34,6 +36,8 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
           <p className="truncate text-xs text-muted">Robotics intelligence</p>
         </div>
       </div>
+
+      <SidebarSearch onNavigate={onNavigate} />
 
       <nav aria-label="Primary" className="flex flex-col gap-1 px-3">
         {navItems.map((item) => {
@@ -74,22 +78,9 @@ export function SidebarNav({ onNavigate }: { onNavigate?: () => void }) {
       </nav>
 
       <div className="mt-auto px-4 pt-6 pb-6">
-        <div className="mb-4 flex items-center justify-between gap-3">
+        <div className="flex items-center justify-between gap-3">
           <span className="min-w-0 truncate text-xs text-muted">Theme</span>
           <ThemeToggle />
-        </div>
-        <div className="border-t border-line pt-4">
-          <p className="text-xs leading-relaxed text-muted">
-            Figures compiled from manufacturer annual reports and IFR World
-            Robotics estimates. Editorial snapshot, updated annually.
-          </p>
-          <Link
-            href="/methodology"
-            onClick={onNavigate}
-            className="mt-2 inline-block text-xs font-medium text-accent-hover underline-offset-4 hover:underline"
-          >
-            Read the methodology
-          </Link>
         </div>
       </div>
     </div>
