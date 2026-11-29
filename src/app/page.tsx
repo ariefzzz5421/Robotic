@@ -1,0 +1,230 @@
+import Link from "next/link";
+import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  Badge,
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui";
+import { CountUp } from "@/components/CountUp";
+import { OverviewChart } from "@/components/OverviewChart";
+import { CompanyMark } from "@/components/CompanyMark";
+import { BarList } from "@/components/BarList";
+import {
+  averageGrowth,
+  compositeIndex,
+  indexNotes,
+  installationsGrowthPct,
+  latestInstallations,
+  latestMarketSize,
+  manufacturers,
+  marketGrowthPct,
+  segments,
+  totalSegmentMarket,
+} from "@/data/robotics";
+import { cn } from "@/components/ui/card";
+
+function DeltaChip({ value }: { value: number }) {
+  const positive = value >= 0;
+  const Icon = positive ? ArrowUpRight : ArrowDownRight;
+  return (
+    <Badge tone={positive ? "positive" : "negative"}>
+      <Icon size={16} strokeWidth={1.75} />
+      {positive ? "+" : ""}
+      {value.toFixed(1)}%
+    </Badge>
+  );
+}
+
+interface Kpi {
+  label: string;
+  note: string;
+  children: React.ReactNode;
+  chip: React.ReactNode;
+}
+
+export default function OverviewPage() {
+  const topFive = [...manufacturers]
+    .sort((a, b) => b.indexScore - a.indexScore)
+    .slice(0, 5);
+
+  const kpis: Kpi[] = [
+    {
+      label: "Industrial robot market, 2025",
+      note: "Global market size, all manufacturers",
+      children: (
+        <CountUp value={latestMarketSize} decimals={1} prefix="$" suffix="B" />
+      ),
+      chip: <DeltaChip value={marketGrowthPct} />,
+    },
+    {
+      label: "Annual installations, 2025",
+      note: "New industrial robots installed worldwide",
+      children: (
+        <CountUp value={latestInstallations} suffix="k units" />
+      ),
+      chip: <DeltaChip value={installationsGrowthPct} />,
+    },
+    {
+      label: "Average manufacturer growth",
+      note: "Mean revenue growth across the 12 tracked makers",
+      children: <CountUp value={averageGrowth} decimals={1} suffix="%" />,
+      chip: <Badge tone="neutral">12 makers</Badge>,
+    },
+    {
+      label: "RoboIndex composite",
+      note: "Mean composite score, 0–100 scale",
+      children: <CountUp value={compositeIndex} decimals={1} />,
+      chip: <Badge tone="sage">2025 edition</Badge>,
+    },
+  ];
+
+  return (
+    <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
+      {/* KPI row */}
+      <section aria-label="Headline figures">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+          {kpis.map((kpi) => (
+            <Card key={kpi.label} className="p-4 sm:p-6">
+              <div className="flex items-start justify-between gap-2">
+                <p className="min-w-0 text-sm text-muted">{kpi.label}</p>
+                {kpi.chip}
+              </div>
+              <p className="mt-3 font-mono text-2xl font-semibold tracking-tight tabular-nums text-ink sm:text-3xl">
+                {kpi.children}
+              </p>
+              <p className="mt-2 text-xs leading-relaxed text-muted">{kpi.note}</p>
+            </Card>
+          ))}
+        </div>
+      </section>
+
+      {/* Main chart + right column */}
+      <section className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-3">
+        <Card className="min-w-0 xl:col-span-2">
+          <CardHeader>
+            <div className="min-w-0">
+              <CardTitle>Market size and installations</CardTitle>
+              <CardDescription>
+                Industrial robot market size (USD) against annual installations
+                (thousands of units), 2015–2025.
+              </CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <OverviewChart />
+          </CardContent>
+        </Card>
+
+        <Card className="min-w-0">
+          <CardHeader>
+            <div className="min-w-0">
+              <CardTitle>Top 5 by index score</CardTitle>
+              <CardDescription>RoboIndex composite, 2025 edition.</CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col">
+              {topFive.map((m, i) => (
+                <li key={m.slug} className={cn(i > 0 && "border-t border-line")}>
+                  <Link
+                    href={`/manufacturers/${m.slug}`}
+                    className="group flex items-center gap-3 py-3"
+                  >
+                    <span className="w-6 shrink-0 font-mono text-sm tabular-nums text-muted">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <CompanyMark manufacturer={m} size={36} />
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-ink group-hover:underline group-hover:underline-offset-4">
+                        {m.shortName}
+                      </span>
+                      <span className="block truncate text-xs text-muted">
+                        {m.country} · ${m.revenue.toFixed(2)}B revenue
+                      </span>
+                    </span>
+                    <span className="shrink-0 font-mono text-sm font-semibold tabular-nums text-ink">
+                      {m.indexScore}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link
+              href="/manufacturers"
+              className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-accent-hover underline-offset-4 hover:underline"
+            >
+              Full ranking
+              <ArrowRight size={16} strokeWidth={1.75} />
+            </Link>
+          </CardContent>
+        </Card>
+      </section>
+
+      {/* Segment share + index notes */}
+      <section className="grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-2">
+        <Card className="min-w-0">
+          <CardHeader>
+            <div className="min-w-0">
+              <CardTitle>Market by segment, 2025</CardTitle>
+              <CardDescription>
+                Share of the ${totalSegmentMarket.toFixed(1)}B tracked robotics
+                market across all segments.
+              </CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <BarList
+              items={[...segments]
+                .sort((a, b) => b.marketSize - a.marketSize)
+                .map((s) => ({
+                  label: s.name,
+                  value: s.marketSize,
+                  display: `$${s.marketSize.toFixed(1)}B`,
+                  sub: `${((s.marketSize / totalSegmentMarket) * 100).toFixed(1)}%`,
+                }))}
+            />
+            <Link
+              href="/segments"
+              className="mt-4 inline-flex items-center gap-2 text-sm font-medium text-accent-hover underline-offset-4 hover:underline"
+            >
+              Segment detail
+              <ArrowRight size={16} strokeWidth={1.75} />
+            </Link>
+          </CardContent>
+        </Card>
+
+        <Card className="min-w-0">
+          <CardHeader>
+            <div className="min-w-0">
+              <CardTitle>Index notes</CardTitle>
+              <CardDescription>
+                Changes and observations recorded for this edition.
+              </CardDescription>
+            </div>
+          </CardHeader>
+          <CardContent>
+            <ul className="flex flex-col">
+              {indexNotes.map((note, i) => (
+                <li
+                  key={note.date}
+                  className={cn("py-4", i > 0 && "border-t border-line", i === 0 && "pt-0")}
+                >
+                  <p className="font-mono text-xs tabular-nums text-muted">{note.date}</p>
+                  <h4 className="mt-1 text-sm font-semibold tracking-tight text-ink">
+                    {note.title}
+                  </h4>
+                  <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-muted">
+                    {note.body}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          </CardContent>
+        </Card>
+      </section>
+    </div>
+  );
+}

@@ -1,0 +1,114 @@
+"use client";
+
+import { useState, type ReactNode } from "react";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { Menu, X } from "lucide-react";
+import { SidebarNav } from "./Sidebar";
+import { IndexTape } from "./IndexTape";
+import { SplashScreen } from "./SplashScreen";
+import { Logo } from "./Logo";
+
+function pageTitle(pathname: string): string {
+  if (pathname === "/") return "Overview";
+  if (pathname.startsWith("/manufacturers/")) return "Manufacturer detail";
+  if (pathname.startsWith("/manufacturers")) return "Manufacturers";
+  if (pathname.startsWith("/segments")) return "Segments";
+  if (pathname.startsWith("/methodology")) return "Methodology";
+  return "RoboIndex";
+}
+
+/**
+ * Dashboard frame: persistent left sidebar on desktop, slide-in drawer
+ * under lg, top bar with the page title, and the index tape beneath it.
+ */
+export function DashboardShell({ children }: { children: ReactNode }) {
+  const [drawerOpen, setDrawerOpen] = useState(false);
+  const pathname = usePathname();
+
+  return (
+    <div className="flex min-h-screen w-full max-w-full overflow-x-hidden bg-paper">
+      <SplashScreen />
+
+      {/* Desktop sidebar */}
+      <aside className="sticky top-0 hidden h-screen w-64 shrink-0 border-r border-line bg-card lg:block">
+        <SidebarNav />
+      </aside>
+
+      {/* Mobile drawer */}
+      <AnimatePresence>
+        {drawerOpen && (
+          <>
+            <motion.div
+              className="fixed inset-0 z-40 bg-ink/40 lg:hidden"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setDrawerOpen(false)}
+              aria-hidden="true"
+            />
+            <motion.aside
+              className="fixed inset-y-0 left-0 z-50 w-72 max-w-[85vw] border-r border-line bg-card lg:hidden"
+              initial={{ x: "-100%" }}
+              animate={{ x: 0 }}
+              exit={{ x: "-100%" }}
+              transition={{ type: "spring", stiffness: 350, damping: 30 }}
+            >
+              <button
+                type="button"
+                onClick={() => setDrawerOpen(false)}
+                aria-label="Close navigation"
+                className="absolute top-4 right-4 flex h-10 w-10 items-center justify-center rounded-lg text-muted transition-colors duration-200 hover:bg-sage-soft hover:text-ink"
+              >
+                <X size={20} strokeWidth={1.75} />
+              </button>
+              <SidebarNav onNavigate={() => setDrawerOpen(false)} />
+            </motion.aside>
+          </>
+        )}
+      </AnimatePresence>
+
+      {/* Main column */}
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-30 border-b border-line bg-paper">
+          <div className="flex items-center gap-3 px-4 py-3 sm:px-6 lg:px-8">
+            <button
+              type="button"
+              onClick={() => setDrawerOpen(true)}
+              aria-label="Open navigation"
+              className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-line bg-card text-ink transition-colors duration-200 hover:border-ink/40 lg:hidden"
+            >
+              <Menu size={20} strokeWidth={1.75} />
+            </button>
+            <span className="lg:hidden">
+              <Logo size={28} />
+            </span>
+            <div className="min-w-0">
+              <h1 className="truncate text-lg font-semibold tracking-tight text-ink sm:text-xl">
+                {pageTitle(pathname)}
+              </h1>
+            </div>
+            <p className="ml-auto hidden shrink-0 font-mono text-xs tabular-nums text-muted sm:block">
+              RoboIndex — 2025 edition
+            </p>
+          </div>
+          <IndexTape />
+        </header>
+
+        <main className="min-w-0 flex-1 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
+          {children}
+        </main>
+
+        <footer className="border-t border-line px-4 py-6 sm:px-6 lg:px-8">
+          <p className="max-w-[68ch] text-xs leading-relaxed text-muted">
+            RoboIndex is an editorial index. Figures are compiled from
+            manufacturer annual reports and IFR World Robotics estimates and
+            published as an annual snapshot (2025 edition). They are not live
+            market data and are not investment advice.
+          </p>
+        </footer>
+      </div>
+    </div>
+  );
+}
