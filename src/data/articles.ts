@@ -142,6 +142,102 @@ export const articles: Article[] = [
       { label: "IFR press releases", url: "https://ifr.org/ifr-press-releases" },
     ],
   },
+  {
+    slug: "doosan-growth-second-edition",
+    title: "Doosan Robotics leads growth for a second edition",
+    dateISO: "2025-11-18",
+    summary:
+      "Doosan posts the index's fastest revenue growth at 18.4%, driven by collaborative-robot shipments into North America — a second straight edition on top of the growth table.",
+    metrics: [
+      { label: "Doosan revenue growth", value: "+18.4%" },
+      { label: "Universal Robots growth", value: "+12.6%" },
+      { label: "Index average growth", value: "+5.3%" },
+      { label: "Doosan R&D intensity", value: "21.5%" },
+    ],
+    body: [
+      "Doosan Robotics posts the fastest revenue growth in the index for a second consecutive edition, at 18.4%, driven by collaborative-robot shipments into North America and its first full year of palletizing deployments. Universal Robots is second at 12.6%, and OMRON is the only tracked manufacturer to shrink, at −1.4%. The index average is 5.3%.",
+      "The growth is coming from a small base: Doosan's revenue is $0.08B on 3,200 units shipped, against FANUC's $5.8B on 92,000. What makes the figure notable is where the money goes — Doosan reinvests 21.5% of revenue into R&D, the highest intensity in the index, funding the software platform around its collaborative arms rather than new hardware lines.",
+      "Collaborative robots are 89% of Doosan's segment mix, the most concentrated portfolio in the index, which cuts both ways: it rides the fastest-growing mainstream segment, but leaves the company exposed if cobot demand cools. Its installed base of 21,000 units is still the smallest among the tracked majors, so service revenue — the stabiliser the big four rely on — remains thin.",
+      "For the composite ranking, growth alone does not move Doosan far: at a 20% weight it lifts the company's score to 54, sixth in the index, but market share (0.9%) and installed base keep it well behind the leaders. Sustaining near-20% growth for a third edition, at a larger base, is the test that would change that arithmetic.",
+    ],
+    sources: [
+      { label: "Doosan Robotics", url: "https://www.doosanrobotics.com/" },
+      { label: "Universal Robots", url: "https://www.universal-robots.com/" },
+      { label: "IFR World Robotics", url: "https://ifr.org/worldrobotics/" },
+    ],
+  },
+  {
+    slug: "fanuc-installed-base-1-05-million",
+    title: "FANUC installed base passes 1.05 million units",
+    dateISO: "2025-10-02",
+    summary:
+      "FANUC's active installed base reaches an estimated 1,050,000 robots — roughly double Yaskawa's, the next largest fleet — anchoring its service and retrofit revenue.",
+    metrics: [
+      { label: "FANUC installed base", value: "1,050,000" },
+      { label: "Yaskawa installed base", value: "580,000" },
+      { label: "FANUC units shipped", value: "92,000 / yr" },
+      { label: "FANUC revenue", value: "$5.8B" },
+    ],
+    body: [
+      "FANUC's active installed base reaches an estimated 1,050,000 robots in this edition — roughly double Yaskawa Motoman's 580,000, the next largest fleet, and nearly twice ABB's 550,000. No other manufacturer is close: fourth-placed KUKA operates 420,000. The base is the cumulative result of shipping more robots than anyone else for decades; FANUC still ships the most units in the index at 92,000 a year.",
+      "The fleet matters because of what it earns after the sale. Spare parts, retrofits, controller upgrades and service contracts attach to installed robots for their whole working life, and FANUC's revenue of $5.8B — the largest in the index — leans on that annuity. Industrial arms are 92% of its segment mix, so the fleet is concentrated in exactly the factories that buy those services.",
+      "Installed base carries a 15% weight in the RoboIndex composite score, one reason FANUC holds the top score of 94 despite a mid-pack growth rate of 4.2% and an R&D intensity of 6.8% that trails the challengers. Fleets compound slowly: even at current shipment rates, a rival would need decades of out-shipping FANUC to close a 470,000-unit gap.",
+      "The risk in the figure is age. An installed base counts robots still in service, and the oldest FANUC fleets are candidates for replacement by newer rivals as factories re-tool for electric-vehicle and electronics production. Retention of the base — not its size — is the number to watch in the next edition.",
+    ],
+    sources: [
+      { label: "FANUC investor relations", url: "https://www.fanuc.co.jp/en/ir/" },
+      { label: "IFR World Robotics", url: "https://ifr.org/worldrobotics/" },
+    ],
+  },
+  {
+    slug: "installations-above-540000",
+    title: "Installations hold above 540,000 units",
+    dateISO: "2025-08-21",
+    summary:
+      "Industrial robot installations held above 540,000 units for a third straight year on IFR figures, with the IFR forecasting a return to growth — 575,000 units — in 2025.",
+    metrics: [
+      { label: "Installations, 2024", value: "542,000" },
+      { label: "All-time record, 2022", value: "552,946" },
+      { label: "IFR forecast, 2025", value: "575,000" },
+      { label: "Operational stock, 2024", value: "4,664,000" },
+    ],
+    body: [
+      "Global industrial robot installations reached 542,000 units in 2024 on IFR World Robotics figures — a third consecutive year above 540,000, holding the plateau that followed the all-time record of 552,946 units in 2022. Installations in 2023 were 541,302, so the market has moved sideways at a historically high level for three years rather than falling back after the post-pandemic peak.",
+      "The stock of robots actually working in factories keeps compounding regardless: the operational stock rose to 4,664,000 units worldwide in 2024, up 9% on the year. Even in a flat installation year, retirements run far below installations, so factory automation density rises steadily — the backdrop against which every manufacturer's installed-base economics improve.",
+      "The IFR forecasts a return to growth in 2025, to 575,000 units (+6%), and expects installations to pass 700,000 a year by 2028. The forecast leans on the electronics and general-industry capex cycle turning up, and on continued installation strength in China, the world's largest robot market by a wide margin.",
+      "For this index, the plateau explains the shape of the manufacturer table: with unit volumes flat, competition has shifted to share, software and services rather than market growth. That is why the growth leaders are share-takers — Doosan in collaborative robots, Universal Robots behind it — while the largest manufacturers defend high-margin installed bases.",
+    ],
+    sources: [
+      { label: "IFR World Robotics", url: "https://ifr.org/worldrobotics/" },
+      {
+        label: "The Robot Report — World Robotics 2025",
+        url: "https://www.therobotreport.com/ifr-industrial-robot-deployments-have-doubled-in-10-years/",
+      },
+    ],
+  },
+  {
+    slug: "methodology-v2-1-rd-weight",
+    title: "Methodology v2.1: R&D weight raised",
+    dateISO: "2025-06-09",
+    summary:
+      "The RoboIndex composite score now weights R&D intensity at 15%, up from 10% — reflecting how strongly research spending predicts the next product cycle.",
+    metrics: [
+      { label: "R&D weight", value: "15% (from 10%)" },
+      { label: "Market share weight", value: "30%" },
+      { label: "Scored factors", value: "5" },
+      { label: "Highest R&D intensity", value: "21.5% (Doosan)" },
+    ],
+    body: [
+      "From this edition, the RoboIndex composite score weights R&D intensity at 15%, up from 10% in methodology v2.0. The five factors are now: market share 30%, revenue scale 20%, revenue growth 20%, R&D intensity 15% and installed base 15%. The five points moved to R&D come out of the installed-base weight, which previously rewarded incumbency twice over — once directly and once through revenue scale.",
+      "The change reflects what the data shows about product cycles. The manufacturers gaining share and growth in this edition are the ones spending hardest on research relative to their size: Doosan reinvests 21.5% of revenue, Universal Robots 14.8% and Stäubli 12.4%, against 6.8% at FANUC and 3.1% at Epson. Software platforms, safety-rated control and AI-assisted programming — the features deciding current purchase decisions — are R&D outputs, not factory outputs.",
+      "The effect on scores is modest by design. Research-led challengers gain a few points; the largest incumbents lose a little, but FANUC's lead (score 94) is untouched because its share, revenue and installed-base advantages are overwhelming. A weight change that reordered the table outright would say more about the formula than about the manufacturers.",
+      "Methodology changes are versioned and applied to the whole edition at once, never mid-edition, so scores within an edition are always comparable. The full factor definitions, and the worked FANUC example, are on the Methodology page.",
+    ],
+    sources: [
+      { label: "IFR World Robotics", url: "https://ifr.org/worldrobotics/" },
+      { label: "FANUC investor relations", url: "https://www.fanuc.co.jp/en/ir/" },
+    ],
+  },
 ];
 
 export function getArticle(slug: string): Article | undefined {

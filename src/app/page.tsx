@@ -13,6 +13,7 @@ import { ArticleCard } from "@/components/ArticleCard";
 import { articles } from "@/data/articles";
 import { MarketOverview } from "@/components/MarketOverview";
 import { OverviewChart } from "@/components/OverviewChart";
+import { UnitsChart } from "@/components/UnitsChart";
 import { CompanyMark } from "@/components/CompanyMark";
 import { BarList } from "@/components/BarList";
 import {
@@ -54,6 +55,8 @@ export default function OverviewPage() {
   const topFive = [...manufacturers]
     .sort((a, b) => b.indexScore - a.indexScore)
     .slice(0, 5);
+  const noteSlugs = new Set(indexNotes.map((note) => note.slug));
+  const analysisArticles = articles.filter((a) => !noteSlugs.has(a.slug));
 
   const kpis: Kpi[] = [
     {
@@ -94,6 +97,11 @@ export default function OverviewPage() {
     <div className="flex min-w-0 flex-col gap-6 sm:gap-8">
       {/* Market overview: area chart + share donut */}
       <MarketOverview />
+
+      {/* Units by manufacturer — master-detail stacked columns */}
+      <section aria-label="Robot units by manufacturer" className="min-w-0">
+        <UnitsChart />
+      </section>
 
       {/* KPI row */}
       <section aria-label="Headline figures">
@@ -189,7 +197,7 @@ export default function OverviewPage() {
           </p>
         </div>
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-          {articles.map((article) => (
+          {analysisArticles.map((article) => (
             <ArticleCard key={article.slug} article={article} />
           ))}
         </div>
@@ -241,16 +249,30 @@ export default function OverviewPage() {
             <ul className="flex flex-col">
               {indexNotes.map((note, i) => (
                 <li
-                  key={note.date}
-                  className={cn("py-4", i > 0 && "border-t border-line", i === 0 && "pt-0")}
+                  key={note.slug}
+                  className={cn(i > 0 && "border-t border-line")}
                 >
-                  <p className="font-mono text-xs tabular-nums text-muted">{note.date}</p>
-                  <h4 className="mt-1 font-display text-sm font-bold tracking-tight text-ink">
-                    {note.title}
-                  </h4>
-                  <p className="mt-1 max-w-[68ch] text-sm leading-relaxed text-muted">
-                    {note.body}
-                  </p>
+                  <Link
+                    href={`/articles/${note.slug}`}
+                    className="group -mx-2 flex items-start justify-between gap-3 rounded-lg px-2 py-4 transition-colors duration-200 hover:bg-sage-soft"
+                  >
+                    <span className="min-w-0">
+                      <span className="block font-mono text-xs tabular-nums text-muted">
+                        {note.date}
+                      </span>
+                      <span className="mt-1 block font-display text-sm font-bold tracking-tight text-ink">
+                        {note.title}
+                      </span>
+                      <span className="mt-1 line-clamp-2 block max-w-[68ch] text-sm leading-relaxed text-muted">
+                        {note.body}
+                      </span>
+                    </span>
+                    <ArrowRight
+                      size={18}
+                      strokeWidth={1.75}
+                      className="mt-1 shrink-0 text-muted transition-transform duration-200 group-hover:translate-x-0.5 group-hover:text-accent"
+                    />
+                  </Link>
                 </li>
               ))}
             </ul>

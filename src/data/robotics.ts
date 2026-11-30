@@ -479,6 +479,8 @@ export interface IndexNote {
   date: string;
   title: string;
   body: string;
+  /** Full article lives at /articles/<slug>. */
+  slug: string;
 }
 
 export const indexNotes: IndexNote[] = [
@@ -486,21 +488,25 @@ export const indexNotes: IndexNote[] = [
     date: "2025-11-18",
     title: "Doosan Robotics leads growth for a second edition",
     body: "Doosan posts the fastest revenue growth in the index at 18.4%, driven by collaborative-robot shipments into North America and its first full year of palletizing deployments.",
+    slug: "doosan-growth-second-edition",
   },
   {
     date: "2025-10-02",
     title: "FANUC installed base passes 1.05 million units",
     body: "FANUC remains the largest single installed fleet in the index. Its installed base is now roughly double that of the next manufacturer, Yaskawa Motoman.",
+    slug: "fanuc-installed-base-1-05-million",
   },
   {
     date: "2025-08-21",
     title: "Installations hold above 540,000 units",
     body: "Global industrial robot installations reached an estimated 542,000 units in 2025, a third consecutive year above 500,000, based on IFR World Robotics figures compiled for this edition.",
+    slug: "installations-above-540000",
   },
   {
     date: "2025-06-09",
     title: "Methodology v2.1: R&D weight raised",
     body: "The R&D intensity weight in the RoboIndex composite score rises from 10% to 15%, reflecting the widening gap between manufacturers investing in software platforms and those competing on hardware alone.",
+    slug: "methodology-v2-1-rd-weight",
   },
 ];
 

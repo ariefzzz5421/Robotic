@@ -173,8 +173,7 @@ export default async function ManufacturerDetailPage({
               }))}
             />
             <p className={cn("mt-4 border-t border-line pt-4 text-xs leading-relaxed text-muted")}>
-              Segment mix is a RoboIndex estimate based on the
-              manufacturer&apos;s reported segment disclosures.
+              RoboIndex estimate from reported segment disclosures.
             </p>
           </CardContent>
         </Card>
